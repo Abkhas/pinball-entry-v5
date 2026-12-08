@@ -80,7 +80,9 @@ export function stepGame(engine, input, dt) {
   // Plunger: hold to charge, release to launch.
   if (input.plunger && state.balls.length === 1 && state.balls[0] && state.balls[0].y > TABLE.height - 200) {
     state.plunger.charging = true;
-    state.plunger.power = (state.plunger.power + dt * 1.4) % 1;
+    // Clamp, never wrap: a held plunger sits at full power, it does not cycle
+    // back to a weak launch (a wrap made a 0.9 s hold fire at power 0.26).
+    state.plunger.power = Math.min(1, state.plunger.power + dt * 1.4);
   } else if (state.plunger.charging) {
     launchBall(state, state.plunger.power);
   }

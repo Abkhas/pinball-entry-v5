@@ -43,6 +43,8 @@ function runShot(n) {
 function runGame() {
   const state = createGame(seed);
   const engine = createEngine(state);
+  // Debug handle for playtests: the live state, read-only from the outside.
+  window.__game = state;
   const renderer = createRenderer(canvas);
   const input = { left: false, right: false, plunger: false, nudge: null };
   let paused = false;
